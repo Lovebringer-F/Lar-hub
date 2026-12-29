@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAR Hub — Lovebringer's Animated Realms</title>
+    <link rel="icon" type="image/png" href="/hub/logo.png">
+    <link rel="stylesheet" href="/hub/hub.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <img src="/hub/logo.png" alt="LAR" class="brand-logo" />
+                <div class="brand-text">
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">LAR Hub</h1>
+                        <span id="hub-version-pill" class="ver-pill">v1.0.5</span>
+                    </div>
+                    <span class="brand-sub" data-i18n="brandSub">IRL сервер и модули для Foundry VTT</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-pill" id="foundry-status-pill">
+                    <span id="foundry-dot" class="status-dot"></span>
+                    <span id="foundry-status-text">Ожидание Foundry</span>
+                </div>
+                <button type="button" id="btn-refresh" class="icon-btn" onclick="checkUpdates()" data-i18n-title="checkUpdatesTitle" title="Проверить обновления">
+                    <span class="spin-icon">↻</span>
+                </button>
+                <button type="button" class="icon-btn" onclick="openLogsModal()" data-i18n="btnLogs">Журнал</button>
+                <button type="button" class="icon-btn" onclick="openSettingsModal()" data-i18n-title="settingsTitle" title="Настройки">⚙</button>
+                <button type="button" id="btn-lang" class="icon-btn" onclick="toggleLanguage()">RU</button>
+            </div>
+        </header>
+
+        <div id="hub-update-banner" class="update-banner hidden">
+            <span id="hub-update-text"></span>
+            <a id="hub-update-link" href="https://github.com/Lovebringer-F/Lar-hub/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-i18n="downloadUpdate">Скачать обновление</a>
+        </div>
+
+        <section class="connect-strip">
+            <div class="connect-left">
+                <span class="connect-label" data-i18n="tableWifi">Стол (Wi-Fi)</span>
+                <select id="lan-url-select" class="url-select" onchange="onUrlChanged()"></select>
+            </div>
+            <div class="connect-actions">
+                <button type="button" class="btn" onclick="copySelectedUrl()" data-i18n="copyLink">Копировать</button>
+                <button type="button" class="btn btn-subtle-gold" onclick="openQrModal()" data-i18n="qrBtn">QR-код</button>
+            </div>
+        </section>
+
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="modulesHeading">Модули LAR</h2>
+            <span id="catalog-meta" class="section-hint"></span>
+        </div>
+
+        <main id="modules-grid" class="modules-grid"></main>
+
+        <footer class="footer-social">
+            <a id="hub-repo-link" href="https://github.com/Lovebringer-F/Lar-hub" target="_blank" rel="noopener noreferrer" class="social-sq-btn" title="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+            </a>
+            <a id="patreon-link" href="https://www.patreon.com/larbattlemaps" target="_blank" rel="noopener noreferrer" class="social-sq-btn patreon-sq-btn" data-i18n-title="patreonBtn" title="Поддержать на Patreon" aria-label="Patreon">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="3.5" width="3.4" height="17" rx="0.8"/>
+                    <circle cx="15" cy="9.8" r="6.2"/>
+                </svg>
+            </a>
+        </footer>
+    </div>
+
+    <div id="modal-qr" class="overlay hidden" onclick="if(event.target===this)closeModal('modal-qr')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="qrModalTitle">Подключение телефонов</h3>
+                <button type="button" class="icon-btn" onclick="closeModal('modal-qr')">✕</button>
+            </div>
+            <div class="qr-frame">
+                <img id="qr-img" src="" alt="QR" width="220" height="220" />
+            </div>
+            <input id="qr-url-input" type="text" readonly class="qr-url-box" />
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-subtle-gold" style="flex:1;" onclick="copySelectedUrl()" data-i18n="copyLink">Копировать</button>
+                <a id="qr-mindmap-link" href="/mindmap" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1;" data-i18n="openMindmap">MindMap</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-logs" class="overlay hidden" onclick="if(event.target===this)closeModal('modal-logs')">
+        <div class="modal-card wide">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="logsModalTitle">Журнал сервера</h3>
+                <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn" onclick="refreshLogs()">↻</button>
+                    <button type="button" class="icon-btn" onclick="closeModal('modal-logs')">✕</button>
+                </div>
+            </div>
+            <div id="log-box" class="log-box"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span id="logs-players-info" class="section-hint" style="align-self:center;"></span>
+                <button type="button" class="btn btn-danger" onclick="restartServer()" data-i18n="restartServer">Перезапустить сервер</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-settings" class="overlay hidden" onclick="if(event.target===this)closeModal('modal-settings')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="settingsTitle">Настройки LAR Hub</h3>
+                <button type="button" class="icon-btn" onclick="closeModal('modal-settings')">✕</button>
+            </div>
+            <div class="field-row">
+                <div>
+                    <div class="field-label" data-i18n="settingPort">Порт сервера</div>
+                    <div class="field-hint" data-i18n="settingPortHint">По умолчанию 30001 (должен совпадать с настройкой в Foundry)</div>
+                </div>
+                <input id="set-port" type="number" min="1024" max="65535" value="30001" class="num-input" />
+            </div>
+            <div class="field-row">
+                <div>
+                    <div class="field-label" data-i18n="settingOpenOnStart">Открывать окно при запуске</div>
+                    <div class="field-hint" data-i18n="settingOpenOnStartHint">При запуске из автозагрузки всё равно стартует в трее</div>
+                </div>
+                <input id="set-open-on-start" type="checkbox" class="chk-input" />
+            </div>
+            <div id="row-autostart" class="field-row">
+                <div>
+                    <div class="field-label" data-i18n="settingAutostart">Запускать вместе с Windows</div>
+                    <div class="field-hint" data-i18n="settingAutostartHint">Тихий запуск в системном трее при входе</div>
+                </div>
+                <input id="set-autostart" type="checkbox" class="chk-input" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+                <button type="button" class="btn" style="flex:1;" onclick="closeModal('modal-settings')" data-i18n="cancel">Отмена</button>
+                <button type="button" class="btn btn-gold" style="flex:1;" onclick="saveSettings()" data-i18n="saveSettings">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/hub/hub.js"></script>
+</body>
+</html>

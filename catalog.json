@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "hubLatestVersion": "1.0.5",
+  "hubDownloadUrl": "https://github.com/Lovebringer-F/Lar-hub/releases/latest",
+  "hubRepoUrl": "https://github.com/Lovebringer-F/Lar-hub",
+  "patreonUrl": "https://www.patreon.com/larbattlemaps",
+  "modules": [
+    {
+      "id": "lar-daggerheart-irl",
+      "title": "LAR - Daggerheart IRL",
+      "badge": "Daggerheart",
+      "requiresHub": true,
+      "description": {
+        "ru": "Мобильный чарник Daggerheart с двусторонней синхронизацией, 3D-бросками, джойстиком токенов и тачпадом для ТВ.",
+        "en": "Two-way mobile Daggerheart character sheet, Dice So Nice! rolls, token movement joystick, and TV MindMap touchpad."
+      },
+      "version": "2.5.0",
+      "manifestUrl": "",
+      "githubUrl": "",
+      "marketplaceUrl": "",
+      "launchPath": "/",
+      "launchLabel": {
+        "ru": "Запустить компаньон Daggerheart",
+        "en": "Launch Daggerheart Companion"
+      }
+    },
+    {
+      "id": "simple-mindmap",
+      "title": "LAR - MindMap",
+      "badge": "Universal",
+      "requiresHub": false,
+      "description": {
+        "ru": "Интерактивные графы связей, группы с замками, панель репутации, личные карты игроков и совместное редактирование.",
+        "en": "Interactive relationship boards, lockable groups, reputation panel, personal player maps, and collaborative editing."
+      },
+      "version": "2.1.2",
+      "manifestUrl": "",
+      "githubUrl": "",
+      "marketplaceUrl": ""
+    },
+    {
+      "id": "lar-heights",
+      "title": "LAR - Heights",
+      "badge": "Universal",
+      "requiresHub": false,
+      "description": {
+        "ru": "Автоматические высоты, лестницы и пандусы, проходы под мостами и балконами, защита полёта и поддержка Levels.",
+        "en": "Automatic elevations, stairs & ramps, pass-under bridges and balconies, flight protection, and Levels support."
+      },
+      "version": "2.0.0",
+      "manifestUrl": "",
+      "githubUrl": "",
+      "marketplaceUrl": ""
+    }
+  ]
+}
